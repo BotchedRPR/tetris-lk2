@@ -42,6 +42,16 @@
 #include "mtk_charger_intf.h"
 #include "sm5602_fg.h"
 
+__WEAK int fg_init(void)
+{
+    return 0;
+}
+
+__WEAK int fg_read_volt(void)
+{
+    return -1;
+}
+
 #define GPIO_INT_SIM2			GPIO24
 //#define GPIO_VBUS_SWITCH		GPIO43
 #define GPIO_DIO1567_SWITCH		GPIO154

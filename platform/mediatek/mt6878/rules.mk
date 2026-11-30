@@ -32,7 +32,6 @@ MODULE_SRCS += $(LOCAL_DIR)/platform.c
 endif
 
 MODULE_SRCS += \
-	platform/$(PLATFORM)/common/charger/mt6375_charger.c \
 	platform/$(PLATFORM)/common/debug/dynamic_log.c \
 	platform/$(PLATFORM)/common/init.c \
 	platform/$(PLATFORM)/common/pmic/mt6363/mt6363_keys.c \
@@ -92,7 +91,6 @@ MODULE_DEPS += \
 	platform/$(PLATFORM)/common/arch/$(ARCH) \
 	platform/$(PLATFORM)/common/battery \
 	platform/$(PLATFORM)/common/bootctrl/3 \
-	platform/$(PLATFORM)/common/charger \
 	platform/$(PLATFORM)/common/cmdq \
 	platform/$(PLATFORM)/common/ccu \
 	platform/$(PLATFORM)/common/cpu_sys_pi \
