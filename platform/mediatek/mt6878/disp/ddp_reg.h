@@ -55,8 +55,8 @@
 #define DISPSYS_CCORR1_BASE             DISP_CCORR1_BASE
 #define DISPSYS_CONFIG_BASE             MMSYS_CONFIG_BASE
 #define DISPSYS_POSTMASK0_BASE          DISP_POSTMASK0_BASE
-#define DISPSYS_CM0_BASE                DISP_CM0_BASE
-#define DISPSYS_SPR0_BASE               DISP_SPR0_BASE
+//#define DISPSYS_CM0_BASE                DISP_CM0_BASE
+//#define DISPSYS_SPR0_BASE               DISP_SPR0_BASE
 #define DISPSYS_DSC_BASE                DISP_DSC_BASE
 
 #define DISPSYS_APMIXED_BASE            APMIXED_BASE

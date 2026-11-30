@@ -1401,25 +1401,11 @@ static void dither_dump_analyze(void)
 
 static int cm_dump_analysis(enum DISP_MODULE_ENUM module)
 {
-    DDPDUMP("== DISP %s ANALYSIS ==\n", ddp_get_module_name(module));
-    DDPDUMP("cm: in_p_cnt=%d, in_l_cnt=%d, out_p_cnt=%d, out_l_cnt=%d\n",
-        DISP_REG_GET(DISPSYS_CM0_BASE + 0x0024) & 0x1fff,
-        (DISP_REG_GET(DISPSYS_CM0_BASE + 0x0024) >> 16) & 0x1fff,
-        DISP_REG_GET(DISPSYS_CM0_BASE + 0x0028) & 0x1fff,
-        (DISP_REG_GET(DISPSYS_CM0_BASE + 0x0028) >> 16) & 0x1fff);
-
     return 0;
 }
 
 static int spr_dump_analysis(enum DISP_MODULE_ENUM module)
 {
-    DDPDUMP("== DISP %s ANALYSIS ==\n", ddp_get_module_name(module));
-    DDPDUMP("spr: in_p_cnt=%d, in_l_cnt=%d, out_p_cnt=%d, out_l_cnt=%d\n",
-        DISP_REG_GET(DISPSYS_SPR0_BASE + 0x0050) & 0x1fff,
-        (DISP_REG_GET(DISPSYS_SPR0_BASE + 0x0050) >> 16) & 0x1fff,
-        DISP_REG_GET(DISPSYS_SPR0_BASE + 0x0054) & 0x1fff,
-        (DISP_REG_GET(DISPSYS_SPR0_BASE + 0x0054) >> 16) & 0x1fff);
-
     return 0;
 }
 
@@ -1447,35 +1433,11 @@ static void dsi_dump_reg(enum DISP_MODULE_ENUM module)
 
 static int cm_dump(enum DISP_MODULE_ENUM module)
 {
-    unsigned long base = DISPSYS_CM0_BASE;
-    u32 k = 0;
-
-    DDPDUMP("== START: DISP CM0 REGS ==\n");
-    for (k = 0; k < 0x110; k += 16) {
-        DDPDUMP("0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-                readl(base + k),
-                readl(base + k + 0x4),
-                readl(base + k + 0x8),
-                readl(base + k + 0xc));
-    }
     return 0;
 }
 
 static int spr_dump(enum DISP_MODULE_ENUM module)
 {
-    unsigned long base = DISPSYS_SPR0_BASE;
-    u32 k = 0;
-
-    DDPDUMP("== START: DISP SPR0 REGS ==\n");
-
-    for (k = 0; k < 0x350; k += 16) {
-        DDPDUMP("0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-                readl(base + k),
-                readl(base + k + 0x4),
-                readl(base + k + 0x8),
-                readl(base + k + 0xc));
-    }
-
     return 0;
 }
 

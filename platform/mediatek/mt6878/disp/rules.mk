@@ -21,7 +21,6 @@ GLOBAL_DEFINES += \
 GLOBAL_DEFINES += LCM_SET_DISPLAY_ON_DELAY
 
 MODULE_SRCS += \
-	$(LOCAL_DIR)/ddp_cm.c \
 	$(LOCAL_DIR)/ddp_dither.c \
 	$(LOCAL_DIR)/ddp_dsc.c \
 	$(LOCAL_DIR)/ddp_dsi.c \
@@ -34,7 +33,6 @@ MODULE_SRCS += \
 	$(LOCAL_DIR)/ddp_postmask.c \
 	$(LOCAL_DIR)/ddp_pwm.c \
 	$(LOCAL_DIR)/ddp_rdma.c \
-	$(LOCAL_DIR)/ddp_spr.c \
 	$(LOCAL_DIR)/disp_lcm.c \
 	$(LOCAL_DIR)/mt_disp_drv.c \
 	$(LOCAL_DIR)/primary_display.c

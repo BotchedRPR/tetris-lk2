@@ -144,7 +144,7 @@ extern struct DDP_MODULE_DRIVER ddp_driver_dither;
 /* extern struct DDP_MODULE_DRIVER ddp_driver_split; */
 extern struct DDP_MODULE_DRIVER ddp_driver_pwm;
 extern struct DDP_MODULE_DRIVER ddp_driver_dsc;
-extern struct DDP_MODULE_DRIVER ddp_driver_cm;
-extern struct DDP_MODULE_DRIVER ddp_driver_spr;
+// extern struct DDP_MODULE_DRIVER ddp_driver_cm;
+// extern struct DDP_MODULE_DRIVER ddp_driver_spr;
 extern struct DDP_MODULE_DRIVER ddp_driver_c3d;
 extern struct DDP_MODULE_DRIVER ddp_driver_tdshp;
