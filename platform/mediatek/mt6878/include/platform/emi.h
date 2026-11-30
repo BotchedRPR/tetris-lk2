@@ -20,25 +20,17 @@
 #define SECURE_REGION_ENABLE0                   (EMI_SMPU_BASE+0x1d8)
 #define SECURE_REGION_ENABLE(region)            (SECURE_REGION_ENABLE0 + region*0x200)
 
-#define SMPU_READ_AID                           (EMI_SMPU2_BASE+0x3d4)
-#define SUB_SMPU_READ_AID                       (SUB_EMI_SMPU2_BASE+0x3d4)
-#define SMPU_READ_ADDR_MSB                      (EMI_SMPU2_BASE+0x3c4)
-#define SMPU_READ_ADDR_H                        (EMI_SMPU2_BASE+0x3c8)
-#define SMPU_READ_ADDR_L                        (EMI_SMPU2_BASE+0x3cc)
-#define SUB_SMPU_READ_ADDR_MSB                  (SUB_EMI_SMPU2_BASE+0x3c4)
-#define SUB_SMPU_READ_ADDR_H                    (SUB_EMI_SMPU2_BASE+0x3c8)
-#define SUB_SMPU_READ_ADDR_L                    (SUB_EMI_SMPU2_BASE+0x3cc)
-#define SMPU_READ_CLEAR                         (EMI_SMPU2_BASE+0x3c0)
-#define SUB_SMPU_READ_CLEAR                     (SUB_EMI_SMPU2_BASE+0x3c0)
+// TODO kang from single-smpu
+#define SMPU_READ_AID                           (EMI_SMPU_BASE+0x3d4)
+#define SMPU_READ_ADDR_MSB                      (EMI_SMPU_BASE+0x3c4)
+#define SMPU_READ_ADDR_H                        (EMI_SMPU_BASE+0x3c8)
+#define SMPU_READ_ADDR_L                        (EMI_SMPU_BASE+0x3cc)
+#define SMPU_READ_CLEAR                         (EMI_SMPU_BASE+0x3c0)
 
 #define EMI_MPU_CLEAR                           (EMI_APB_BASE+0x1f0)
 #define EMI_MPU_HP_CLEAR                        (EMI_APB_BASE+0x1fc)
 #define EMI_MPU_CLEAR_CONTENT                   (EMI_APB_BASE+0x200)
 #define EMI_MPU_DOMAIN_ABORT                    (EMI_APB_BASE+0x160)
-#define SUB_EMI_MPU_CLEAR                       (SUB_EMI_APB_BASE+0x1f0)
-#define SUB_EMI_MPU_HP_CLEAR                    (SUB_EMI_APB_BASE+0x1fc)
-#define SUB_EMI_MPU_CLEAR_CONTENT               (SUB_EMI_APB_BASE+0x200)
-#define SUB_EMI_MPU_DOMAIN_ABORT                (SUB_EMI_APB_BASE+0x160)
 
 
 #define ADDR_BIT 16
