@@ -157,7 +157,7 @@ LCM_DRIVER *lcm_driver_list[] = {
     &s68fc01_fhdp_vdo_samsung_aod_lcm_drv,
 #endif
 
-#if defined(S6E8FC3X02_FHDP_DSI_VDO_SAMSUNG_120hz)
+#if defined(S6E8FC3X02_FHDP_DSI_VDO_SAMSUNG_120HZ)
     &s6e8fc3x02_fhdp_dsi_vdo_samsung_120hz_lcm_drv,
 #endif
 
