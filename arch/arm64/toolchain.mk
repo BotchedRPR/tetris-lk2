@@ -16,6 +16,8 @@ else
 ARCH_arm64_COMPILEFLAGS :=
 endif
 
+ARCH_arm64_COMPILEFLAGS += -mno-outline-atomics
+
 ifneq ($(CLANG_BINDIR),)
 
 CLANG_ARM64_TARGET_SYS ?= linux
