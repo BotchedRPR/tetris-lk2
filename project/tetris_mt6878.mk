@@ -21,7 +21,7 @@ endif
 MODULE_DEPS += app/$(BOOT_APP)
 
 MTK_LCM_COMMON_DRIVER_SUPPORT := no
-MTK_LCM_LIST_SUPPORT="s6e8fc3x02_fhdp_dsi_vdo_sec"
+MTK_LCM_LIST_SUPPORT="s6e8fc3x02_fhdp_dsi_vdo_samsung_120hz"
 MTK_LCM_PHYSICAL_ROTATION = 0
 #prize add by lipengpeng 20220704 start 
 MTK_TEE_DRAM_SIZE = 0x3200000
