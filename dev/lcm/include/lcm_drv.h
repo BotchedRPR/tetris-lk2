@@ -1014,6 +1014,7 @@ extern LCM_DRIVER nt37701a_fhdp_tianma_dsi_cmd_dphy_144hz_lcm_drv;
 extern LCM_DRIVER s68fc01_fhdp_vdo_samsung_aod_lcm_drv;
 extern LCM_DRIVER s6e3hae_fhd_cmd_samsung_120hz_r4831a_lcm_drv;
 extern LCM_DRIVER s6e3hae_wqhd_cmd_samsung_120hz_lcm_drv;
+extern LCM_DRIVER s6e8fc3x02_fhdp_dsi_vdo_samsung_120hz_lcm_drv;
 extern LCM_DRIVER nt37801_fhdplus_cmd_120hz_r4831a_lcm_drv;
 //prize hjw  for panel 20220606 start
 extern LCM_DRIVER td4310_fhd2160_dsi_vdo_dzx_lcm_drv;
