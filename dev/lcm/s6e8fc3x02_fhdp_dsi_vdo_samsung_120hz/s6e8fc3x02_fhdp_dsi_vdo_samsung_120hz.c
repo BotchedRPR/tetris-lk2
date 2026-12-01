@@ -215,7 +215,7 @@ static void lcm_get_params(LCM_PARAMS *params)
 	params->height = FRAME_HEIGHT;
 	params->physical_width = PHYSICAL_WIDTH;
 	params->physical_height = PHYSICAL_HEIGHT;
-	params->dsi.mode = SYNC_PULSE_VDO_MODE;
+	params->dsi.mode = BURST_VDO_MODE;
 	params->dsi.switch_mode = CMD_MODE;
 	params->dsi.switch_mode_enable = 0;
 
@@ -244,9 +244,44 @@ static void lcm_get_params(LCM_PARAMS *params)
 	params->dsi.horizontal_frontporch = 173;
 	params->dsi.horizontal_active_pixel = FRAME_WIDTH;
 	params->dsi.ssc_disable = 1;
-	params->dsi.PLL_CLOCK = 549;    /* this value must be in MTK suggested table */
+	params->dsi.noncont_clock = 1;
+	params->dsi.PLL_CLOCK = 570;    /* this value must be in MTK suggested table */
 	params->dsi.data_rate  = 1140;  /* this value must be in MTK suggested table */
-	params->dsi.clk_lp_per_line_enable = 0;
+
+	/* Display stream compression */
+	params->dsi.dsc_enable = 1;
+	params->dsi.dsc_params.ver = 17;
+	params->dsi.dsc_params.slice_mode = 1;
+	params->dsi.dsc_params.rgb_swap = 0;
+	params->dsi.dsc_params.dsc_cfg = 34;
+	params->dsi.dsc_params.rct_on = 1;
+	params->dsi.dsc_params.bit_per_channel = 8;
+	params->dsi.dsc_params.dsc_line_buf_depth = 9;
+	params->dsi.dsc_params.bp_enable = 1;
+	params->dsi.dsc_params.bit_per_pixel = 128;
+	params->dsi.dsc_params.pic_height = FRAME_HEIGHT;
+	params->dsi.dsc_params.pic_width = FRAME_WIDTH;
+	params->dsi.dsc_params.slice_height = 40;
+	params->dsi.dsc_params.slice_width = 540;
+	params->dsi.dsc_params.chunk_size = 540;
+	params->dsi.dsc_params.xmit_delay = 512;
+	params->dsi.dsc_params.dec_delay = 526;
+	params->dsi.dsc_params.scale_value = 32;
+	params->dsi.dsc_params.increment_interval = 989;
+	params->dsi.dsc_params.decrement_interval = 7;
+	params->dsi.dsc_params.line_bpg_offset = 12;
+	params->dsi.dsc_params.nfl_bpg_offset = 631;
+	params->dsi.dsc_params.slice_bpg_offset = 651;
+	params->dsi.dsc_params.initial_offset = 6144;
+	params->dsi.dsc_params.final_offset = 4336;
+	params->dsi.dsc_params.flatness_minqp = 3;
+	params->dsi.dsc_params.flatness_maxqp = 12;
+	params->dsi.dsc_params.rc_model_size = 8192;
+	params->dsi.dsc_params.rc_edge_factor = 6;
+	params->dsi.dsc_params.rc_quant_incr_limit0 = 11;
+	params->dsi.dsc_params.rc_quant_incr_limit1 = 11;
+	params->dsi.dsc_params.rc_tgt_offset_hi = 3;
+	params->dsi.dsc_params.rc_tgt_offset_lo = 3;
 	params->dsi.esd_check_enable = 0;
 	params->dsi.customization_esd_check_enable = 0;
 	params->dsi.lcm_esd_check_table[0].cmd = 0x0A;
