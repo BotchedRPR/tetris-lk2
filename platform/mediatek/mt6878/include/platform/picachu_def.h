@@ -11,16 +11,16 @@
 /*******************************************************************************
  *                CPU CORE Define
  ******************************************************************************/
-#define MTK_CHIP                        "MT6879"
+#define MTK_CHIP                        "MT6878"
 
 #define NR_CPUS                         (8)
 #define NR_BINS                         (2)
 #define NR_PMIC_VPROC                   (2)
 #define NR_BINNING_VERSIONS             (1)
 
-#define L_CORE_NUM                      (6)
+#define L_CORE_NUM                      (4)
 #define M_CORE_NUM                      (0)
-#define B_CORE_NUM                      (2)
+#define B_CORE_NUM                      (4)
 #define NR_CPU_CORE                     (L_CORE_NUM + M_CORE_NUM + B_CORE_NUM)
 
 #define HAS_CLUSTER_LL                  (0)
