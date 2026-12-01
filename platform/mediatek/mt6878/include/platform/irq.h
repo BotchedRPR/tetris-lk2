@@ -9,9 +9,9 @@
 
 enum {
     ARM_GENERIC_TIMER_PHYSICAL_INT = 30,
-    MT_SSUSB_IRQ_ID                = 160,
-    MSDC0_IRQ_BIT_ID               = 131,
-    MSDC1_IRQ_BIT_ID               = 167,
-    UFS_IRQ_ID                     = 169,
+    MT_SSUSB_IRQ_ID                = 416,
+    MSDC0_IRQ_BIT_ID               = 419,
+    MSDC1_IRQ_BIT_ID               = 420,
+    UFS_IRQ_ID                     = 425,
     WDT_IRQ_ID                     = 600,
 };
