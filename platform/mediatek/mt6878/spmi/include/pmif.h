@@ -23,7 +23,7 @@ enum {
     PMIF_SPMI,
 };
 
-struct mt6879_pmif_regs {
+struct mt6878_pmif_regs {
     u32 init_done;       /* 0x000 */
     u32 reserved0_0[8];
     u32 inf_en;          /* 0x024 */
@@ -41,4 +41,4 @@ struct mt6879_pmif_regs {
     u32 swinf_sta;       /* 0x8A8 */
 };
 
-static struct mt6879_pmif_regs * const mtk_pmif = (void *)PMIF_SPMI_BASE;
+static struct mt6878_pmif_regs * const mtk_pmif = (void *)PMIF_SPMI_BASE;

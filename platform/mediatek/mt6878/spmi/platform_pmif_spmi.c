@@ -13,7 +13,7 @@
 
 #define SPMI_GROUP_ID   0xB
 
-static struct pmif mt6879_pmif_m_arb = {
+static struct pmif mt6878_pmif_m_arb = {
     .swinf_ch_start = PMIF_SWINF_0_CHAN_NO,
     .swinf_no = PMIF_AP_SWINF_NO,
     .mstid = SPMI_MASTER_1,
@@ -22,7 +22,7 @@ static struct pmif mt6879_pmif_m_arb = {
     .write_cmd = pmif_spmi_write_cmd,
 };
 
-static struct spmi_device mt6879_spmi_dev[] = {
+static struct spmi_device mt6878_spmi_dev[] = {
     {
         .slvid = SPMI_SLAVE_4,
         .grpiden = 0x1 << SPMI_GROUP_ID,
@@ -37,7 +37,7 @@ static struct spmi_device mt6879_spmi_dev[] = {
         .tma_key_addr = 0x39E,
         .tma_key_val = 0x9C,
         .tma_key_h_val = 0x9C,
-        .pmif_arb = &mt6879_pmif_m_arb,
+        .pmif_arb = &mt6878_pmif_m_arb,
     }, {
        .slvid = SPMI_SLAVE_9,
         .grpiden = 0x1 << SPMI_GROUP_ID,
@@ -52,7 +52,7 @@ static struct spmi_device mt6879_spmi_dev[] = {
         .tma_key_addr = 0x39E,
         .tma_key_val = 0x7A,
         .tma_key_h_val = 0x99,
-        .pmif_arb = &mt6879_pmif_m_arb,
+        .pmif_arb = &mt6878_pmif_m_arb,
     }, {
          .slvid = SPMI_SLAVE_6,
         .grpiden = 0x1 << SPMI_GROUP_ID,
@@ -67,28 +67,28 @@ static struct spmi_device mt6879_spmi_dev[] = {
         .tma_key_addr = 0x39F,
         .tma_key_val = 0xEA,
         .tma_key_h_val = 0x9C,
-        .pmif_arb = &mt6879_pmif_m_arb,
+        .pmif_arb = &mt6878_pmif_m_arb,
     }, {
         .slvid = SPMI_SLAVE_5,
         .grpiden = 0x1 << SPMI_GROUP_ID,
         .mstid = SPMI_MASTER_1,
         .hwcid_addr = 0x09,
-        .hwcid_val = 0x68,
+        .hwcid_val = 0x69,
         .swcid_addr = 0x0B,
-        .swcid_val = 0x68,
+        .swcid_val = 0x69,
         .wpk_key_addr = 0x3A7,
         .wpk_key_val = 0x97,
         .wpk_key_h_val = 0x9C,
         .tma_key_addr = 0x39E,
         .tma_key_val = 0x97,
         .tma_key_h_val = 0x9C,
-        .pmif_arb = &mt6879_pmif_m_arb,
+        .pmif_arb = &mt6878_pmif_m_arb,
     }
 };
 
 static void platform_pmif_spmi_init(uint level)
 {
-    spmi_device_register(mt6879_spmi_dev, countof(mt6879_spmi_dev));
+    spmi_device_register(mt6878_spmi_dev, countof(mt6878_spmi_dev));
 }
 
 LK_INIT_HOOK(spmi, platform_pmif_spmi_init, LK_INIT_LEVEL_PLATFORM_EARLY - 1);
