@@ -367,7 +367,8 @@ static void lcm_setbacklight_cmdq(void *handle, unsigned int level)
 {
 	LCM_LOGI("%s,s6e8fc3x02 backlight: level = %d\n", __func__, level);
 
-	bl_level[0].para_list[1] = level;
+	bl_level[0].para_list[0] = (level >> 8) & 0x0F;
+	bl_level[0].para_list[1] = level & 0xFF;
 
 	push_table(bl_level, sizeof(bl_level) / sizeof(struct LCM_setting_table), 1);
 }
@@ -376,7 +377,8 @@ static void lcm_setbacklight(unsigned int level)
 {
 	LCM_LOGI("%s,s6e8fc3x02 backlight: level = %d\n", __func__, level);
 
-	bl_level[0].para_list[1] = level;
+	bl_level[0].para_list[0] = (level >> 8) & 0x0F;
+	bl_level[0].para_list[1] = level & 0xFF;
 
 	push_table(bl_level, sizeof(bl_level) / sizeof(struct LCM_setting_table), 1);
 }
