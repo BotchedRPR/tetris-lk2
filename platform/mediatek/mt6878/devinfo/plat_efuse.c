@@ -57,10 +57,10 @@ int get_devinfo_model_name(char *ptr, size_t ptr_size)
     int ret;
     unsigned int segment = get_devinfo_with_index(30) & 0xFF;
     static const char * const model_name[] = {
-        "MT6879(ENG)",  // if segment = 0
-        "MT6879V/ZA",   // if segment = 1
-        "MT6879V/CZA",  // if segment = 2
-        "MT6879V/TZA",  // if segment = 3
+        "MT6878(ENG)",  // if segment = 0
+        "MT6878V/ZA",   // if segment = 1
+        "MT6878V/CZA",  // if segment = 2
+        "MT6878V/TZA",  // if segment = 3
     };
 
     dprintf(ALWAYS, "proj_code: 0x%x\n", get_devinfo_with_index(29) & 0x3FFF);
