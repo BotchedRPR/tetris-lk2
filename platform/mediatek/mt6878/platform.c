@@ -202,7 +202,7 @@ void platform_init(void)
     PROFILING(mt6368_device_register());
     PROFILING(mt6315_device_register(SPMI_MASTER_1, SPMI_SLAVE_6));
     PROFILING(clk_buf_init(fdt));
-    PROFILING(mt_dcm_init(fdt));
+    // PROFILING(mt_dcm_init(fdt));
     PROFILING(dbgtop_drm_init(fdt));
     PROFILING(gpu_dfd_init());
     PROFILING(dfd_mcu_init(fdt));
@@ -240,7 +240,7 @@ void platform_quiesce(void)
 
     /* unmap2 deals with el1s2 and el2s1 unmap tasks */
     if (is_el2_enabled())
-        PROFILING(gz_unmap2());
+        //PROFILING(gz_unmap2());
 
     platform_sec_post_init();
 }
@@ -252,7 +252,8 @@ void platform_sec_post_init(void)
     devapc_protection_enable(DEVAPC_VLP);
     devapc_protection_enable(DEVAPC_ADSP);
     devapc_protection_enable(DEVAPC_MMINFRA);
-    devapc_protection_enable(DEVAPC_MMUP);
+    devapc_protection_enable(DEVAPC_PERI_PAR);
+    devapc_protection_enable(DEVAPC_GPU);
 }
 
 static void pl_boottags_boot_time_hook(struct boot_tag *tag)
