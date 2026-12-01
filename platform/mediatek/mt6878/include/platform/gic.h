@@ -15,4 +15,4 @@ enum {
     GIC_REDIS_BASE_PHY = GIC_BASE_PHY + 0x00040000,
 };
 
-#define MAX_INT 727
+#define MAX_INT 901
