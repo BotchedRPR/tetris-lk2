@@ -31,6 +31,10 @@ enum gpio_list {
     SDA8_GPIO = 142,
     SCL9_GPIO = 143,
     SDA9_GPIO = 144,
+    SCL10_GPIO = 143,
+    SDA10_GPIO = 144,
+    SCL11_GPIO = 143,
+    SDA11_GPIO = 144,
 };
 
 enum {
@@ -44,10 +48,40 @@ enum {
     I2C7 = 7,
     I2C8 = 8,
     I2C9 = 9,
+    I2C10 = 10,
+    I2C11 = 11,
+    I2C12 = 12,
 };
 
 /* i2c default setting */
 struct mt_i2c mtk_i2c[I2C_NR] = {
+    {
+        .speed = 400,
+        .st_rs = I2C_TRANS_STOP,
+        .dma_en = false,
+        .poll_en = true,
+        .filter_msg = false,
+        .pushpull = false,
+        .clk = I2C_CLK_RATE,
+    },
+    {
+        .speed = 400,
+        .st_rs = I2C_TRANS_STOP,
+        .dma_en = false,
+        .poll_en = true,
+        .filter_msg = false,
+        .pushpull = false,
+        .clk = I2C_CLK_RATE,
+    },
+    {
+        .speed = 400,
+        .st_rs = I2C_TRANS_STOP,
+        .dma_en = false,
+        .poll_en = true,
+        .filter_msg = false,
+        .pushpull = false,
+        .clk = I2C_CLK_RATE,
+    },
     {
         .speed = 400,
         .st_rs = I2C_TRANS_STOP,
@@ -168,4 +202,10 @@ void i2c_config_init(void)
     mtk_i2c[I2C8].pdmabase = I2C8_APDMA_BASE;
     mtk_i2c[I2C9].base = I2C9_BASE + I2C9_BASE_OFFSET;
     mtk_i2c[I2C9].pdmabase = I2C9_APDMA_BASE;
+    mtk_i2c[I2C10].base = I2C10_BASE;
+    mtk_i2c[I2C10].pdmabase = I2C10_APDMA_BASE;
+    mtk_i2c[I2C11].base = I2C11_BASE;
+    mtk_i2c[I2C11].pdmabase = I2C11_APDMA_BASE;
+    mtk_i2c[I2C12].base = I2C12_BASE;
+    mtk_i2c[I2C12].pdmabase = I2C12_APDMA_BASE;
 }

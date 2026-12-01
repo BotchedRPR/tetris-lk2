@@ -15,7 +15,7 @@
 
 #define I2C_FIFO_SIZE   (16)
 
-#define I2C_NR      10 /* Number of I2C controllers */
+#define I2C_NR      13 /* Number of I2C controllers */
 #define DUTY_CYCLE  50
 
 #define I2C_MODE    1
