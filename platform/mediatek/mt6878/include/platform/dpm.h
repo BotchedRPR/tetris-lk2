@@ -11,8 +11,8 @@
 
 #define DRAM_CHANNEL_NUM         2
 /*platform dependent address*/
-#define DPM_DRAM_SIZE            0x00010000  // mblock_reserve requires max 64KB
-#define DPM_DM_OFFSET            0x8000  // 32KB
+#define DPM_DRAM_SIZE            0x00020000  // mblock_reserve requires max 128KB
+#define DPM_DM_OFFSET            0x10000  // 64KB
 #define DPM_CH_OFFSET            (1 << 20)
 
 #define DPM_CFG_CH0              (DPM_CFG_CH0_BASE)
@@ -21,12 +21,11 @@
 
 
 #define DPM_VERSION              0x00000000  // DPM version
-#define DPM_HWID                 0x00006879  // DPM HWID
+#define DPM_HWID                 0x00006878  // DPM HWID
 #define DPM_NUM                  0x00000001  // DPM number
 #define DPM_HEAD_SIZE            0x00000020  // DPM header size
 
 #define DRAM_ADDR_MAX            0xFFFFFFFF  // max address can be remap
-#define DPM_DM_OFFSET            0x8000  // 32KB
 #define DPM_MAX_LEN              0x600   // dpm db cfg
 #define DPM_DBG_LEN              0x48    // dpm dbg latch
 #define DPM_CFG1_LEN             0x14    // dpm cfg1 latch
