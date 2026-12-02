@@ -37,6 +37,8 @@ LIBC_STRING_C_DIR := $(LOCAL_DIR)
 # the makefile may filter out implemented versions from the C_STRING_OPS variable
 include $(LOCAL_DIR)/arch/$(ARCH)/rules.mk
 
+MODULE_COMPILEFLAGS += -fno-builtin -fno-tree-loop-distribute-patterns
+
 MODULE_SRCS += \
 	$(addprefix $(LIBC_STRING_C_DIR)/,$(addsuffix .c,$(C_STRING_OPS)))
 
