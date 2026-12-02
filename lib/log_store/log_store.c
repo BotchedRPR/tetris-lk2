@@ -25,7 +25,7 @@
 
 static struct sram_log_header *log_header;
 static char *pbuff;
-static bool log_store_enable = true;
+static bool log_store_enable = false;
 static char buff_early[BUFF_SIZE];
 
 #ifdef DEBUG_LOG
@@ -225,6 +225,9 @@ static void log_store_buf_map(unsigned int level)
     if (log_header == NULL)
         return;
 
+    if (log_store_enable == false)
+        return;
+
     if (log_header->dram_buf.buf_addr != 0 && log_header->dram_buf.buf_size != 0) {
         log_store_enable = false;
         start = ROUNDDOWN((uint32_t)log_header->dram_buf.buf_addr, PAGE_SIZE);
@@ -309,7 +312,5 @@ char *get_logstore_buffer()
     return pbuff;
 }
 
-
 PL_BOOTTAGS_INIT_HOOK(mboot_logstore_params_tag, BOOT_TAG_MBOOT_PARAMS_INFO,
                                     mboot_params_pl_boottag_hook);
-LK_INIT_HOOK(log_store_buf_map, &log_store_buf_map, LK_INIT_LEVEL_VM - 1);
