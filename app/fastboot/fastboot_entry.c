@@ -154,6 +154,7 @@ static void publish_attributes(void)
     fastboot_publish("product", PROJECT);
     fastboot_publish("serialno", get_serialno());
     fastboot_publish("is-userspace", "no");
+    fastboot_publish("is-oss", "yep");
 #if (WITH_PLATFORM_MEDIATEK_COMMON_MD && LK_AS_BL33)
     fastboot_publish("version-baseband", (const char *)radio_version);
 #endif
