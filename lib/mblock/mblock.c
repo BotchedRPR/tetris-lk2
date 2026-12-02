@@ -1702,6 +1702,7 @@ PL_BOOTTAGS_TO_BE_UPDATED(mblock, BOOT_TAG_MEM, &mblock_boot_tag);
 static void mblock_pl_boottag_hook(struct boot_tag *tag)
 {
     struct boot_tag_mem *mem = (struct boot_tag_mem *)(&tag->data);
+    u32 dst = 0;
 
     ASSERT((!(mem->mblock_info.mblock_magic != MBLOCK_MAGIC)
             /*current version is V3 but we backward compatible with V2*/
@@ -1714,6 +1715,20 @@ static void mblock_pl_boottag_hook(struct boot_tag *tag)
     minfo_mblock_num = &internal_mblock_info->mblock_num;
     minfo_reserved_num = &internal_mblock_info->reserved_num;
     internal_orig_dram_info = &mblock_boot_tag.orig_dram_info;
+
+    for (u32 src = 0; src < MBLOCK_RESERVED_NUM_MAX; src++) {
+        if (internal_mblock_info->reserved[src].start != 0) {
+            if (dst != src)
+                internal_mblock_info->reserved[dst] = internal_mblock_info->reserved[src];
+            dst++;
+        }
+    }
+
+    if (dst < MBLOCK_RESERVED_NUM_MAX)
+        memset(&internal_mblock_info->reserved[dst], 0,
+               sizeof(struct reserved_t) * (MBLOCK_RESERVED_NUM_MAX - dst));
+
+    *minfo_reserved_num = dst;
 
     mblock_init_done = 1;
     device_dts_num = 0;
