@@ -115,6 +115,7 @@ static int md_cd_topclkgen_off(void)
 
 static void internal_md_power_down(void)
 {
+#if 0
     /* step1.revert sequencer setting to AOC2.5 */
     md1_revert_sequencer_setting();
 
@@ -128,6 +129,7 @@ static void internal_md_power_down(void)
 
     /* step4.disable MD input 26M&32K */
     md_cd_topclkgen_off();
+#endif
 }
 
 int ccci_get_md_dev_en(void)
