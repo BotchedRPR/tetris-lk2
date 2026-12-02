@@ -12,26 +12,27 @@ GLOBAL_INCLUDES += \
 ifeq ($(LK_AS), BL2_EXT)
 GICV3_SUPPORT_GIC600 := 1
 
-MEMBASE ?= 0x62F00000
+MEMBASE ?= 0x78000000
 MEMSIZE ?= 0x02000000
 
 MODULE_SRCS += $(LOCAL_DIR)/platform_$(BOOT_APP).c
 else ifeq ($(LK_AS), AEE)
 GICV3_SUPPORT_GIC600 := 1
 
-MEMBASE ?= 0x50700000
+MEMBASE ?= 0x7E000000
 MEMSIZE ?= 0x00800000
 
 MODULE_SRCS += \
 	$(LOCAL_DIR)/platform_$(BOOT_APP).c
 else
-MEMBASE ?= 0x50F00000
+MEMBASE ?= 0x50700000
 MEMSIZE ?= 0x12000000
 
 MODULE_SRCS += $(LOCAL_DIR)/platform.c
 endif
 
 MODULE_SRCS += \
+	platform/$(PLATFORM)/common/charger/mt6375_charger.c \
 	platform/$(PLATFORM)/common/debug/dynamic_log.c \
 	platform/$(PLATFORM)/common/init.c \
 	platform/$(PLATFORM)/common/pmic/mt6363/mt6363_keys.c \
@@ -91,6 +92,7 @@ MODULE_DEPS += \
 	platform/$(PLATFORM)/common/arch/$(ARCH) \
 	platform/$(PLATFORM)/common/battery \
 	platform/$(PLATFORM)/common/bootctrl/3 \
+	platform/$(PLATFORM)/common/charger \
 	platform/$(PLATFORM)/common/cmdq \
 	platform/$(PLATFORM)/common/ccu \
 	platform/$(PLATFORM)/common/cpu_sys_pi \
@@ -162,16 +164,21 @@ EMI_INFO_VER := 2
 PMIC_DUMMY_LOAD := MT6363
 
 SCP_CORE_NUMS := 1
+SCP_DRAM_OFFSET := 0x700000
+SCP_DRAM_IMG_SIZE := 0xe00000
+SCP_DRAM_ALIGN := 0x8000000
+SCP_SEC_OFFSET := 0x2a000
+
 MTK_TINYSYS_SCP_SECURE_DUMP := yes
 
 # The size of share dram (total = SCP_RESERVED_SHARE_DRAM_SIZE + SCP_DUMP_SIZE)
 # Notice: The size of reserved-memory needs to be 4K-aligned
-SCP_RESERVED_SHARE_DRAM_SIZE := 0x320000
-SCP_DUMP_SIZE := 0x280000 #L2TCM:1MB, DRAM:1MB, L1C:256KB, REG:15KB, TBUF:1KB
+SCP_RESERVED_SHARE_DRAM_SIZE := 0x3a0000
+SCP_DUMP_SIZE := 0xe28000 #L2TCM:1MB, DRAM:1MB, L1C:256KB, REG:15KB, TBUF:1KB
 
 SCP_SECURE_DOMAIN := 3    #set to SCP0
-#enable EMI_MPU
-SCP_ENABLE_EMI_PROTECTION := yes
+SCP_DOMAIN_VAL := 0x33343043
+SCP_ENABLE_EMI_PROTECTION := no
 SCP_EMI_REGION := 26      #for SCP-ROM
 SCP_SHARE_EMI_REGION := 27 #for SCP-SHARE
 
