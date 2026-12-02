@@ -14,6 +14,8 @@ enum devapc_type {
     DEVAPC_ADSP,
     DEVAPC_MMINFRA,
     DEVAPC_MMUP,
+    DEVAPC_PERI_PAR,
+    DEVAPC_GPU,
     DEVAPC_NUM,
 };
 
