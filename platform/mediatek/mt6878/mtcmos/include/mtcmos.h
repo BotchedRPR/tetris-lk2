@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  *
  * Use of this source code is governed by a MIT-style
  * license that can be found in the LICENSE file or at
@@ -20,10 +20,14 @@ void spm_mtcmos_ctrl_adsp_infra_enable(void);
 void spm_mtcmos_ctrl_adsp_infra_disable(void);
 void spm_mtcmos_ctrl_adsp_ao_enable(void);
 void spm_mtcmos_ctrl_adsp_ao_disable(void);
+void spm_mtcmos_ctrl_disp_enable(void);
+void spm_mtcmos_ctrl_disp_disable(void);
 void spm_mtcmos_ctrl_mm_proc_shutdown_enable(void);
 void spm_mtcmos_ctrl_mm_proc_shutdown_disable(void);
 void spm_mtcmos_ctrl_mm_proc_dormant_enable(void);
 void spm_mtcmos_ctrl_mm_proc_dormant_disable(void);
+void spm_mtcmos_ctrl_ssusb_enable(void);
+void spm_mtcmos_ctrl_ssusb_disable(void);
 void spm_mtcmos_ctrl_mfg0_shutdown_enable(void);
 void spm_mtcmos_ctrl_mfg0_shutdown_disable(void);
 void spm_mtcmos_ctrl_mfg0_dormant_enable(void);
