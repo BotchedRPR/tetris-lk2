@@ -23,13 +23,6 @@ MODULE_DEPS += app/$(BOOT_APP)
 MTK_LCM_COMMON_DRIVER_SUPPORT := no
 MTK_LCM_LIST_SUPPORT="s6e8fc3x02_fhdp_dsi_vdo_samsung_120hz"
 MTK_LCM_PHYSICAL_ROTATION = 0
-#prize add by lipengpeng 20220704 start 
 MTK_TEE_DRAM_SIZE = 0x3200000
-#prize add by lipengpeng 20220704 end 
-MTK_RT4831A_SUPPORT = 1
-#prize add by lipengpeng 20220704 start 
-MICROTRUST_TEE_SUPPORT = yes
-MICROTRUST_TEE_LOG_ENC_DISABLE = yes
-#prize add by lipengpeng 20220704 end 
-MTK_SECURITY_SW_SUPPORT := yes
+MTK_SECURITY_SW_SUPPORT := no
 MTK_SECURITY_ANTI_ROLLBACK := no
