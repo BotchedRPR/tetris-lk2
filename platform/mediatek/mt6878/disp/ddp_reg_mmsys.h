@@ -23,46 +23,57 @@
 #define DISP_REG_CONFIG_MMSYS_CG_CON0            (DISPSYS_CONFIG_BASE + 0x100)
 #define DISP_REG_CONFIG_MMSYS_CG_SET0            (DISPSYS_CONFIG_BASE + 0x104)
 #define DISP_REG_CONFIG_MMSYS_CG_CLR0            (DISPSYS_CONFIG_BASE + 0x108)
-    #define FLD_CG0_DISP_WDMA1                   REG_FLD(1, 31)
-    #define FLD_CG0_DISP_UFBC_WDMA0              REG_FLD(1, 30)
-    #define FLD_CG0_DSI0_MM                      REG_FLD(1, 29)
-
-    #define FLD_CG0_DISP_DSC                     REG_FLD(1, 27)
-    #define FLD_CG0_SPR0                         REG_FLD(1, 26)
-    #define FLD_CG0_CM0                          REG_FLD(1, 25)
-    #define FLD_CG0_DITHER0                      REG_FLD(1, 24)
-    #define FLD_CG0_POSTMASK0                    REG_FLD(1, 23)
-    #define FLD_CG0_DISP_GAMMA0                  REG_FLD(1, 22)
-    #define FLD_CG0_DISP_AAL0                    REG_FLD(1, 21)
-    #define FLD_CG0_CCORR1                       REG_FLD(1, 20)
-    #define FLD_CG0_CCORR0                       REG_FLD(1, 19)
-    #define FLD_CG0_COLOR0                       REG_FLD(1, 18)
-    #define FLD_CG0_DISP_RSZ0                    REG_FLD(1, 17)
-
-    #define FLD_CG0_DISP_RDMA1                   REG_FLD(1, 10)
-    #define FLD_CG0_DISP_RDMA0                   REG_FLD(1, 9)
-    #define FLD_CG0_OVL0_2L_NWCG                 REG_FLD(1, 8)
-    #define FLD_CG0_DISP_DPI0                    REG_FLD(1, 7)
-    #define FLD_CG0_DISP_FAKE_ENG1               REG_FLD(1, 6)
-    #define FLD_CG0_DISP_WDMA0                   REG_FLD(1, 5)
-    #define FLD_CG0_INLINEROT0                   REG_FLD(1, 4)
-    #define FLD_CG0_FAKE_ENG0                    REG_FLD(1, 3)
-    #define FLD_CG0_MERGE0                       REG_FLD(1, 2)
-    #define FLD_CG0_OVL0                         REG_FLD(1, 1)
-    #define FLD_CG0_DISP_MUTEX0                  REG_FLD(1, 0)
+#define FLD_CG0_SMI_COMMON                   REG_FLD(1, 31)
+#define FLD_CG0_DISP_MUTEX0                  REG_FLD(1, 30)
+#define FLD_CG0_DISP_FAKE_ENG1               REG_FLD(1, 29)
+#define FLD_CG0_FAKE_ENG0                    REG_FLD(1, 28)
+#define FLD_CG0_DISP_APB_BUS                 REG_FLD(1, 27)
+#define FLD_CG0_DISP_WDMA1                   REG_FLD(1, 26)
+#define FLD_CG0_DSI1_MM                      REG_FLD(1, 25)
+#define FLD_CG0_DSI0_MM                      REG_FLD(1, 24)
+#define FLD_CG0_DISP_DSC                     REG_FLD(1, 23)
+#define FLD_CG0_DISP_SPLITTER0               REG_FLD(1, 22)
+#define FLD_CG0_DITHER1                      REG_FLD(1, 21)
+#define FLD_CG0_DISP_GAMMA1                  REG_FLD(1, 20)
+#define FLD_CG0_CCORR3                       REG_FLD(1, 19)
+#define FLD_CG0_CCORR2                       REG_FLD(1, 18)
+#define FLD_CG0_DISP_C3D1                    REG_FLD(1, 17)
+#define FLD_CG0_DISP_TDSHP1                  REG_FLD(1, 16)
+#define FLD_CG0_DITHER0                      REG_FLD(1, 15)
+#define FLD_CG0_POSTMASK0                    REG_FLD(1, 14)
+#define FLD_CG0_DISP_GAMMA0                  REG_FLD(1, 13)
+#define FLD_CG0_DISP_AAL0                    REG_FLD(1, 12)
+#define FLD_CG0_CCORR1                       REG_FLD(1, 11)
+#define FLD_CG0_CCORR0                       REG_FLD(1, 10)
+#define FLD_CG0_COLOR0                       REG_FLD(1, 9)
+#define FLD_CG0_DISP_C3D0                    REG_FLD(1, 8)
+#define FLD_CG0_DISP_TDSHP0                  REG_FLD(1, 7)
+#define FLD_CG0_DISP_RSZ0                    REG_FLD(1, 6)
+#define FLD_CG0_DISP_RSZ1                    REG_FLD(1, 5)
+#define FLD_CG0_DISP_UFBC_WDMA0              REG_FLD(1, 4)
+#define FLD_CG0_DISP_OVL3_2L                 REG_FLD(1, 3)
+#define FLD_CG0_DISP_OVL2_2L                 REG_FLD(1, 2)
+#define FLD_CG0_DISP_OVL1_2L                 REG_FLD(1, 1)
+#define FLD_CG0_DISP_OVL0_2L                 REG_FLD(1, 0)
+#define FLD_CG0_OVL0                         FLD_CG0_DISP_OVL0_2L
 
 #define DISP_REG_CONFIG_MMSYS_CG_CON1            (DISPSYS_CONFIG_BASE + 0x110)
 #define DISP_REG_CONFIG_MMSYS_CG_SET1            (DISPSYS_CONFIG_BASE + 0x114)
 #define DISP_REG_CONFIG_MMSYS_CG_CLR1            (DISPSYS_CONFIG_BASE + 0x118)
-    #define FLD_CG1_SMI_COMMON                   REG_FLD(1, 20)
-    #define FLD_CG1_DISP_DLO_ASYNC3              REG_FLD(1, 10)
-    #define FLD_CG1_DISP_DLI_ASYNC3              REG_FLD(1, 9)
-    #define FLD_CG1_DISP_OVL0_2L                 REG_FLD(1, 8)
-    #define FLD_CG1_DISP_CHIST0                  REG_FLD(1, 6)
-    #define FLD_CG1_DISP_Y2R0                    REG_FLD(1, 4)
-    #define FLD_CG1_DISP_C3D0                    REG_FLD(1, 3)
-    #define FLD_CG1_DISP_TDSHP0                  REG_FLD(1, 2)
-    #define FLD_CG1_DISPSYS_CONFIG               REG_FLD(1, 1)
+#define FLD_CG1_26M                          REG_FLD(1, 11)
+#define FLD_CG1_DSI1                         REG_FLD(1, 1)
+#define FLD_CG1_DSI0                         REG_FLD(1, 0)
+
+/*
+ * because mt6878 was cool "foldable" chip that split out a lot of
+ * display blocks, stuff that was gated via cg1 is now gated by cg0
+ * for main display
+ */
+#define FLD_CG1_SMI_COMMON                   FLD_CG0_SMI_COMMON
+#define FLD_CG1_DISP_OVL0_2L                 FLD_CG0_DISP_OVL0_2L
+#define FLD_CG1_DISP_C3D0                    FLD_CG0_DISP_C3D0
+#define FLD_CG1_DISP_TDSHP0                  FLD_CG0_DISP_TDSHP0
+#define FLD_CG1_DISPSYS_CONFIG               FLD_CG0_DISP_APB_BUS
 
 #define DISP_REG_CONFIG_MMSYS_CG_CON2            (DISPSYS_CONFIG_BASE + 0x1A0)
 #define DISP_REG_CONFIG_MMSYS_CG_SET2            (DISPSYS_CONFIG_BASE + 0x1A4)
@@ -79,8 +90,26 @@
 #define DISP_REG_CONFIG_SMI_LARB0_GREQ           (DISPSYS_CONFIG_BASE + 0x8DC)
 #define DISP_REG_CONFIG_SMI_LARB1_GREQ           (DISPSYS_CONFIG_BASE + 0x8E0)
 
-#define DISP_REG_CONFIG_BYPASS_MUX_SHADOW        (DISPSYS_CONFIG_BASE + 0xF00)
+#define DISP_REG_CONFIG_BYPASS_MUX_SHADOW        (DISPSYS_CONFIG_BASE + 0xC00)
     #define FLD_BYPASS_MUX_SHADOW                REG_FLD(1, 0)
+#define DISP_REG_CONFIG_MMSYS_CROSSBAR_CON       (DISPSYS_CONFIG_BASE + 0xC0C)
+#define DISP_REG_CONFIG_OVL_BG_CB0_MOUT_EN       (DISPSYS_CONFIG_BASE + 0xC10)
+#define DISP_REG_CONFIG_OVL_BG_CB1_MOUT_EN       (DISPSYS_CONFIG_BASE + 0xC14)
+#define DISP_REG_CONFIG_OVL_BG_CB2_MOUT_EN       (DISPSYS_CONFIG_BASE + 0xC18)
+#define DISP_REG_CONFIG_OVL_BG_CB3_MOUT_EN       (DISPSYS_CONFIG_BASE + 0xC1C)
+#define DISP_REG_CONFIG_OVL_BLEND_CB0_MOUT_EN    (DISPSYS_CONFIG_BASE + 0xC34)
+#define DISP_REG_CONFIG_OVL_BLEND_CB1_MOUT_EN    (DISPSYS_CONFIG_BASE + 0xC38)
+#define DISP_REG_CONFIG_OVL_BLEND_CB2_MOUT_EN    (DISPSYS_CONFIG_BASE + 0xC3C)
+#define DISP_REG_CONFIG_OVL_BLEND_CB3_MOUT_EN    (DISPSYS_CONFIG_BASE + 0xC40)
+#define DISP_REG_CONFIG_PQ_IN_CB0_MOUT_EN        (DISPSYS_CONFIG_BASE + 0xD00)
+#define DISP_REG_CONFIG_PQ_OUT_CB0_MOUT_EN       (DISPSYS_CONFIG_BASE + 0xD20)
+#define DISP_REG_CONFIG_PQ_OUT_CB4_MOUT_EN       (DISPSYS_CONFIG_BASE + 0xD30)
+#define DISP_REG_CONFIG_SPLIT_OUT_CB2_MOUT_EN    (DISPSYS_CONFIG_BASE + 0xD54)
+#define DISP_REG_CONFIG_SPLIT_OUT_CB0_SEL_IN     (DISPSYS_CONFIG_BASE + 0xD60)
+#define DISP_REG_CONFIG_SPLIT_OUT_CB2_SEL_IN     (DISPSYS_CONFIG_BASE + 0xD68)
+#define DISP_REG_CONFIG_COMP_OUT_CB0_MOUT_EN     (DISPSYS_CONFIG_BASE + 0xD74)
+#define DISP_REG_CONFIG_COMP_OUT_CB2_MOUT_EN     (DISPSYS_CONFIG_BASE + 0xD7C)
+
 
 #define DISP_REG_CONFIG_DISP_OVL0_UFOD_SEL_IN \
     (DISPSYS_CONFIG_BASE + 0xF0C)
@@ -214,15 +243,16 @@
 #define DISP_REG_CONFIG_MMSYS_DL_READY4          (DISPSYS_CONFIG_BASE + 0xE74)
 #define DISP_REG_CONFIG_MMSYS_DL_READY5          (DISPSYS_CONFIG_BASE + 0xE78)
 
-#define DISP_REG_CONFIG_MMSYS_OVL_CON            (DISPSYS_CONFIG_BASE + 0xF08)
+#define DISP_REG_CONFIG_MMSYS_OVL_CON            (DISPSYS_CONFIG_BASE + 0xC08)
     #define FLD_CON_OVL1_2L_NWCG                 REG_FLD(2, 8)
     #define FLD_CON_OVL0_2L_NWCG                 REG_FLD(2, 6)
     #define FLD_CON_OVL1_2l                      REG_FLD(2, 4)
     #define FLD_CON_OVL0_2L                      REG_FLD(2, 2)
     #define FLD_CON_OVL0                         REG_FLD(2, 0)
 
-/* SMI_LARB0 */
+/* SMI_LARB0/1 */
 #define DISP_REG_SMI_LARB0_MMU_EN                (DISPSYS_SMI_LARB0_BASE+0x380)
+#define DISP_REG_SMI_LARB1_MMU_EN                (DISPSYS_SMI_LARB1_BASE+0x380)
 #define REG_FLD_MMU_EN                           REG_FLD(1, 0)
 
 /* APMIXED */

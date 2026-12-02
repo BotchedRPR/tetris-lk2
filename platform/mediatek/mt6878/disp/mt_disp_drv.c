@@ -775,7 +775,7 @@ void disp_lcm_fill_lcm_dts_phandle(void *fdt)
     int idx;
     const void *val, *val1;
     char buf[100];
-    const char *phy_type = "mediatek,mt6879-mipi-tx-cphy";
+    const char *phy_type = "mediatek,mt6878-mipi-tx-cphy";
 
     snprintf(buf, sizeof(buf) - 1, "/soc/dsi");
     nodeoffset = fdt_path_offset(fdt, buf);

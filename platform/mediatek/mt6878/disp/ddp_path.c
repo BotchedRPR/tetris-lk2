@@ -53,45 +53,24 @@ struct sel_t {
 };
 
 int primary_disp_dsc_module_list[DDP_ENING_NUM] = {
-        DISP_MODULE_OVL0_2L, DISP_MODULE_OVL0,
-        DISP_MODULE_MAIN_OVL_PQ0_VIRTUAL, DISP_MODULE_RDMA0_POS_VIRTUAL,
-        DISP_MODULE_RDMA0,
-#ifndef DISPLAY_BRING_UP_STAGES
-        DISP_MODULE_TDSHP0,
-        DISP_MODULE_COLOR0, DISP_MODULE_CCORR0, DISP_MODULE_CCORR1,
-        DISP_MODULE_C3D0,
-        DISP_MODULE_AAL0, DISP_MODULE_GAMMA0, DISP_MODULE_POSTMASK0,
-        DISP_MODULE_DITHER0, DISP_MODULE_CM0, DISP_MODULE_SPR0,
-        DISP_MODULE_PQ0_VIRTUAL, DISP_MODULE_DSC_WRAP0, DISP_MODULE_MAIN0_VIRTUAL,
-#endif
-        DISP_MODULE_PWM0, DISP_MODULE_DSI0,
+        DISP_MODULE_OVL0_2L,
+        DISP_MODULE_DSC_WRAP0,
+        DISP_MODULE_DSI0,
         -1,
 };
 
 int module_list_scenario[DDP_SCENARIO_MAX][DDP_ENING_NUM] = {
     /* DDP_SCENARIO_PRIMARY_DISP */
     {
-        DISP_MODULE_OVL0_2L, DISP_MODULE_OVL0,
-        DISP_MODULE_MAIN_OVL_PQ0_VIRTUAL, DISP_MODULE_RDMA0_POS_VIRTUAL,
-        DISP_MODULE_RDMA0,
-#ifndef DISPLAY_BRING_UP_STAGES
-        DISP_MODULE_TDSHP0,
-        DISP_MODULE_COLOR0, DISP_MODULE_CCORR0, DISP_MODULE_CCORR1,
-        DISP_MODULE_C3D0,
-        DISP_MODULE_AAL0, DISP_MODULE_GAMMA0, DISP_MODULE_POSTMASK0,
-        DISP_MODULE_DITHER0, DISP_MODULE_CM0, DISP_MODULE_SPR0,
-        DISP_MODULE_PQ0_VIRTUAL, DISP_MODULE_MAIN0_VIRTUAL,
-#endif
-        DISP_MODULE_PWM0, DISP_MODULE_DSI0,
+        DISP_MODULE_OVL0_2L,
+        DISP_MODULE_DSI0,
         -1,
     },
 
     /* DDP_SCENARIO_PRIMARY_BYPASS_PQ_DISP */
     {
-        DISP_MODULE_OVL0_2L, DISP_MODULE_OVL0,
-        DISP_MODULE_MAIN_OVL_PQ0_VIRTUAL, DISP_MODULE_RDMA0_POS_VIRTUAL,
-        DISP_MODULE_RDMA0,
-        DISP_MODULE_PWM0, DISP_MODULE_DSI0,
+        DISP_MODULE_OVL0_2L,
+        DISP_MODULE_DSI0,
         -1,
     },
 
@@ -527,53 +506,50 @@ static struct module_map_t module_mutex_map[DISP_MODULE_NUM] = {
     {DISP_MODULE_SMI_LARB0, -1, 0},
     {DISP_MODULE_SMI_LARB1, -1, 0},
 
+    {DISP_MODULE_OVL0_2L, 0, 0},
     {DISP_MODULE_OVL0, 0, 0},
-    {DISP_MODULE_OVL0_2L, 1, 0},
-    //{DISP_MODULE_OVL1_2L, 2, 0},
-    {DISP_MODULE_RSZ0, 3, 0},
-    {DISP_MODULE_RDMA0, 4, 0},
-    {DISP_MODULE_TDSHP0, 5, 0},
-    {DISP_MODULE_C3D0, 6, 0},
-    {DISP_MODULE_COLOR0, 7, 0},
+    {DISP_MODULE_OVL0_2L_NWCG, 2, 0},
+    {DISP_MODULE_OVL1_2L_NWCG, 3, 0},
+    {DISP_MODULE_UFBC_WDMA0, 4, 0},
+    {DISP_MODULE_RSZ0, 6, 0},
+    {DISP_MODULE_TDSHP0, 7, 0},
+    {DISP_MODULE_C3D0, 8, 0},
+    {DISP_MODULE_COLOR0, 9, 0},
+    {DISP_MODULE_CCORR0, 10, 0},
+    {DISP_MODULE_CCORR1, 11, 0},
+    {DISP_MODULE_AAL0, 12, 0},
+    {DISP_MODULE_GAMMA0, 13, 0},
+    {DISP_MODULE_POSTMASK0, 14, 0},
+    {DISP_MODULE_DITHER0, 15, 0},
+    {DISP_MODULE_DSC_WRAP0, 23, 0},
+    {DISP_MODULE_DSC_WRAP0_CORE1, 24, 0},
+    {DISP_MODULE_DSI0, 25, 0},
+    {DISP_MODULE_DSI1, 26, 0},
+    {DISP_MODULE_WDMA1, 27, 0},
+    {DISP_MODULE_PWM0, 28, 0},
 
-    {DISP_MODULE_CCORR0, 8, 0},
-    {DISP_MODULE_CCORR1, 9, 0},
-    //{DISP_MODULE_MDP_AAL0, 10, 0},
-    {DISP_MODULE_AAL0, 11, 0},
-    {DISP_MODULE_GAMMA0, 12, 0},
-    {DISP_MODULE_POSTMASK0, 13, 0},
-    {DISP_MODULE_DITHER0, 14, 0},
-    {DISP_MODULE_CHIST0, 15, 0},
-    {DISP_MODULE_CHIST1, 16, 0},
-    {DISP_MODULE_CM0, 17, 0},
-    {DISP_MODULE_SPR0, 18, 0},
-    {DISP_MODULE_DSC_WRAP0, 19, 0},
-    {DISP_MODULE_DSC_WRAP0_CORE1, 20, 0},
-    {DISP_MODULE_MERGE0, 21, 0},
-    {DISP_MODULE_DSI0, 22, 0},
-    {DISP_MODULE_WDMA0, 23, 0},
-    {DISP_MODULE_UFBC_WDMA0, 24, 0},
-    {DISP_MODULE_OVL0_2L_NWCG, 25, 0},
-    {DISP_MODULE_OVL1_2L_NWCG, 26, 0},
-    {DISP_MODULE_RDMA1, 27, 0},
-    {DISP_MODULE_DP_INTF0, 28, 0},
-    {DISP_MODULE_DPI0, 29, 0},
-    {DISP_MODULE_WDMA1, 30, 0},
-    {DISP_MODULE_Y2R0, 31, 0},
-
-    {DISP_MODULE_INLINEROT0, 0, 1},
-    {DISP_MODULE_DLI_ASYNC0, 1, 1},
-    {DISP_MODULE_DLI_ASYNC1, 2, 1},
-    {DISP_MODULE_DLI_ASYNC2, 3, 1},
-    {DISP_MODULE_DLI_ASYNC3, 4, 1},
-    {DISP_MODULE_DLO_ASYNC0, 5, 1},
-    {DISP_MODULE_DLO_ASYNC1, 6, 1},
-    {DISP_MODULE_DLO_ASYNC2, 7, 1},
-    {DISP_MODULE_DLO_ASYNC3, 8, 1},
-    {DISP_MODULE_PWM0, 9, 1},
+    {DISP_MODULE_RDMA0, -1, 0},
+    {DISP_MODULE_RDMA1, -1, 0},
+    {DISP_MODULE_WDMA0, -1, 0},
+    {DISP_MODULE_CHIST0, -1, 0},
+    {DISP_MODULE_CHIST1, -1, 0},
+    {DISP_MODULE_CM0, -1, 0},
+    {DISP_MODULE_SPR0, -1, 0},
+    {DISP_MODULE_MERGE0, -1, 0},
+    {DISP_MODULE_DP_INTF0, -1, 0},
+    {DISP_MODULE_DPI0, -1, 0},
+    {DISP_MODULE_Y2R0, -1, 0},
+    {DISP_MODULE_INLINEROT0, -1, 0},
+    {DISP_MODULE_DLI_ASYNC0, -1, 0},
+    {DISP_MODULE_DLI_ASYNC1, -1, 0},
+    {DISP_MODULE_DLI_ASYNC2, -1, 0},
+    {DISP_MODULE_DLI_ASYNC3, -1, 0},
+    {DISP_MODULE_DLO_ASYNC0, -1, 0},
+    {DISP_MODULE_DLO_ASYNC1, -1, 0},
+    {DISP_MODULE_DLO_ASYNC2, -1, 0},
+    {DISP_MODULE_DLO_ASYNC3, -1, 0},
 
     {DISP_MODULE_DSIDUAL, -1, 0},
-    {DISP_MODULE_DSI1, -1, 0},
     {DISP_MODULE_MIPI0, -1, 0},
     {DISP_MODULE_MIPI1, -1, 0},
 
@@ -686,9 +662,12 @@ static void ddp_connect_path_l(int *module_list, void *handle)
     unsigned int reg_mout = 0;
     unsigned int mout_idx = 0;
     int module_num = ddp_get_module_num_l(module_list);
+    bool has_dsc = false;
 
     DDPDBG("connect_path: %s to %s\n", ddp_get_module_name(module_list[0]),
            ddp_get_module_name(module_list[module_num - 1]));
+
+#if 0
     /* connect mout */
     for (int i = 0; i < module_num - 1; i++) {
         for (j = 0; j < ARRAY_SIZE(mout_map); j++) {
@@ -784,6 +763,35 @@ static void ddp_connect_path_l(int *module_list, void *handle)
                         ddp_get_module_name(module_list[i]));
             }
         }
+    }
+#endif
+
+    for (int i = 0; i < module_num; i++)
+        if (module_list[i] == DISP_MODULE_DSC_WRAP0)
+            has_dsc = true;
+
+    DISP_REG_SET(handle, DISP_REG_CONFIG_GCE_EVENT_SEL, 0x3);
+    DISP_REG_SET(handle, DISP_REG_CONFIG_BYPASS_MUX_SHADOW, 0x1);
+    DISP_REG_SET(handle, DISP_REG_CONFIG_MMSYS_CROSSBAR_CON, 0x00ff0000);
+    DISP_REG_SET(handle, DISP_REG_CONFIG_MMSYS_OVL_CON, (1U << 2));
+    DISP_REG_SET(handle, DISP_REG_CONFIG_OVL_BLEND_CB0_MOUT_EN, (1U << 0));
+    DISP_REG_SET(handle, DISP_REG_CONFIG_PQ_IN_CB0_MOUT_EN, (1U << 2));
+    DISP_REG_SET(handle, DISP_REG_CONFIG_PQ_OUT_CB4_MOUT_EN, (1U << 1));
+
+    if (has_dsc) {
+        /* SPLIT_OUT_CB2 -> DSC0 -> COMP0_OUT_CB0 -> DSI0 */
+        DISP_REG_SET(handle, DISP_REG_CONFIG_SPLIT_OUT_CB2_MOUT_EN, (1U << 0));
+        DISP_REG_SET(handle, DISP_REG_CONFIG_SPLIT_OUT_CB0_SEL_IN, 0x2);
+        DISP_REG_SET(handle, DISP_REG_CONFIG_SPLIT_OUT_CB2_SEL_IN, 0x0);
+        DISP_REG_SET(handle, DISP_REG_CONFIG_COMP_OUT_CB2_MOUT_EN, 0x0);
+        DISP_REG_SET(handle, DISP_REG_CONFIG_COMP_OUT_CB0_MOUT_EN, (1U << 0));
+    } else {
+        /* SPLIT_OUT_CB2 -> COMP0_OUT_CB2 -> DSI0 */
+        DISP_REG_SET(handle, DISP_REG_CONFIG_SPLIT_OUT_CB2_MOUT_EN, (1U << 2));
+        DISP_REG_SET(handle, DISP_REG_CONFIG_SPLIT_OUT_CB0_SEL_IN, 0x0);
+        DISP_REG_SET(handle, DISP_REG_CONFIG_SPLIT_OUT_CB2_SEL_IN, 0x2);
+        DISP_REG_SET(handle, DISP_REG_CONFIG_COMP_OUT_CB0_MOUT_EN, 0x0);
+        DISP_REG_SET(handle, DISP_REG_CONFIG_COMP_OUT_CB2_MOUT_EN, (1U << 0));
     }
 }
 
@@ -1527,7 +1535,7 @@ static void ddp_smi_config(void)
 int ddp_path_top_clock_on(void)
 {
     DDPMSG("ddp path top clock on\n");
-    //spm_mtcmos_ctrl_dis(1);
+    spm_mtcmos_ctrl_disp_enable();
     ddp_enable_module_clock(DISP_MODULE_SMI_COMMON);
     ddp_enable_module_clock(DISP_MODULE_SMI_LARB0);
 
@@ -1542,7 +1550,7 @@ int ddp_path_top_clock_on(void)
 
     DISP_REG_SET(NULL, DISP_REG_CONFIG_MMSYS_CG_CLR0, 0xFFFFFFFF);
     DISP_REG_SET(NULL, DISP_REG_CONFIG_MMSYS_CG_CLR1, 0xFFFFFFFF);
-    DISP_REG_SET(NULL, DISP_REG_CONFIG_MMSYS_CG_CLR2, 0xFFFFFFFF);
+    /* DISP_REG_SET(NULL, DISP_REG_CONFIG_MMSYS_CG_CLR2, 0xFFFFFFFF); */
     /*DISP_REG_SET(NULL, DISP_REG_CONFIG_MMSYS_CG_CLR2, 0xFFFFFFFF);*/
     DDPMSG("[FPGA Only] before power on MMSYS:0x%x,0x%x,0x%x\n",
            DISP_REG_GET(DISP_REG_CONFIG_MMSYS_CG_CON0),
@@ -1579,25 +1587,12 @@ int ddp_path_m4u_off(void)
      * Please ask M4U owner about it for new chip porting !!!
      */
 
-    /*
-     *   M4U_PORT_DISP_OVL0,
-     *   M4U_PORT_DISP_2L_OVL0_LARB0,
-     *   M4U_PORT_DISP_RDMA0,
-     *   M4U_PORT_DISP_WDMA0,
-     */
-    for (i = 0; i < 4; i++)
-        DISP_REG_SET_FIELD(0, REG_FLD_MMU_EN, DISP_REG_SMI_LARB0_MMU_EN + i*4, 0);
-    /*
-     *   M4U_PORT_DISP_OVL1_2L,
-     *   M4U_PORT_DISP_RDMA1,
-     *   M4U_PORT_DISP_2L_OVL0,
-     */
-
-    /* not use SMI_LARB1 */
-    /*
-     *    for (i = 0; i < 3; i++)
-     *       DISP_REG_SET_FIELD(0, REG_FLD_MMU_EN, DISP_REG_SMI_LARB1_MMU_EN + i*4, 0);
-     */
+    /* larb0 */
+    for (i = 0; i < 7; i++)
+        DISP_REG_SET_FIELD(0, REG_FLD_MMU_EN, DISP_REG_SMI_LARB0_MMU_EN + i * 4, 0);
+    /* larb1*/
+    for (i = 0; i < 6; i++)
+        DISP_REG_SET_FIELD(0, REG_FLD_MMU_EN, DISP_REG_SMI_LARB1_MMU_EN + i * 4, 0);
 #endif
     return 0;
 }

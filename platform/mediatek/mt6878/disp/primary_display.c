@@ -264,7 +264,7 @@ int primary_display_init(void *fdt)
 
     dpmgr_path_set_video_mode(pgc->dpmgr_handle, primary_display_is_video_mode());
 
-    dpmgr_path_init(pgc->dpmgr_handle, CMDQ_DISABLE);
+    //dpmgr_path_init(pgc->dpmgr_handle, CMDQ_DISABLE);
 
     memset((void *)&data_config, 0, sizeof(struct disp_ddp_path_config));
 

@@ -16,6 +16,8 @@
 #include <reg.h>
 //#include "disp_drv_log.h"
 
+#include <mtcmos.h>
+
 ///LCD HW feature options for MT6575
 #define MTK_LCD_HW_SIF_VERSION      2  ///for MT6575, we naming it is V2 because MT6516/73 is V1...
 #define MTKFB_NO_M4U
